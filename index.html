@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gear Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="top">
+        <h1>Gear Finder</h1>
+        <p class="lead">Browse gadgets and gear from a live API, and add your own.</p>
+    </header>
+    <main class="layout">
+        <section class="panel find-panel" aria-labelledby="find-title">
+            <h2 id="find-title">Find gear</h2>
+            <form id="search-form" role="search">
+                <div class="field grow">
+                    <label for="query">Search</label>
+                    <input type="search" id="query" name="query" placeholder="phone">
+                </div>
+                <div class="field">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="">All categories</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="sort">Sort by</label>
+                    <select id="sort" name="sort">
+                        <option value="">Featured</option>
+                        <option value="price:asc">Price: low to high</option>
+                        <option value="price:desc">Price: high to low</option>
+                        <option value="rating:desc">Best rated</option>
+                    </select>
+                </div>
+                <button type="submit" id="search-btn">Search</button>
+            </form>
+            <p id="status" class="status" role="status"></p>
+            <div id="error-box" class="error-box" role="alert" hidden>
+                <p id="error-text"></p>
+                <button type="button" id="retry-btn">Try again</button>
+            </div>
+            <ul id="results" class="grid"></ul>
+            <button type="button" id="more-btn" class="more-btn" hidden>Show more</button>
+        </section>
+        <div class="side">
+            <section class="panel add-panel" aria-labelledby="add-title">
+                <h2 id="add-title">Add a product</h2>
+                <form id="add-form" novalidate>
+                    <div class="field">
+                        <label for="new-title">Product name</label>
+                        <input type="text" id="new-title" name="title" placeholder="Desk lamp">
+                    </div>
+                    <div class="field">
+                        <label for="new-price">Price (USD)</label>
+                        <input type="number" id="new-price" name="price" min="0" step="0.01" placeholder="25">
+                    </div>
+                    <div class="field">
+                        <label for="new-category">Category</label>
+                        <select id="new-category" name="category">
+                            <option value="">Choose a category...</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="add-btn">Add product</button>
+                    <p id="add-message" class="add-message" role="status"></p>
+                </form>
+            </section>
+            <section class="panel added-panel" aria-labelledby="added-title">
+                <h2 id="added-title">Added by you</h2>
+                <p id="added-empty" class="muted">Nothing yet. Products you add appear here.</p>
+                <ul id="added-list" class="added-list"></ul>
+            </section>
+        </div>
+    </main>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
